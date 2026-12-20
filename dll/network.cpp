@@ -652,6 +652,11 @@ struct Connection *Networking::new_connection(CSteamID search_id, uint32 appid)
 
 bool Networking::handle_announce(Common_Message *msg, IP_PORT ip_port)
 {
+    // Ignore announces that originated from ourselves
+    if ((uint64)msg->source_id() == ids[0].ConvertToUint64()) {
+        return false;
+    }
+
     Connection *conn = find_connection((uint64)msg->source_id(), msg->announce().appid());
     if (!conn || conn->appid != msg->announce().appid()) {
         conn = new_connection((uint64)msg->source_id(), msg->announce().appid());
