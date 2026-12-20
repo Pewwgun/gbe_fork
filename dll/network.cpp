@@ -677,8 +677,9 @@ bool Networking::handle_announce(Common_Message *msg, IP_PORT ip_port)
         CSteamID search_id((uint64)msg->announce().peers(i).id());
         auto id_temp = std::find(ids.begin(), ids.end(), search_id);
         if (id_temp != ids.end()) {
-            own_ip = ntohl(msg->announce().peers(i).ip());
-        }
+    own_ip = ntohl(msg->announce().peers(i).ip());
+    continue;
+}
 
         Connection *conn = find_connection((uint64)msg->announce().peers(i).id(), msg->announce().peers(i).appid());
         PRINT_DEBUG("%p %u %u " "%" PRIu64 "", conn, conn ? conn->appid : (uint32)0, msg->announce().peers(i).appid(), msg->announce().peers(i).id());
